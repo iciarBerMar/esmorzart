@@ -280,7 +280,7 @@ body.portada main {
     &:focus-visible,
     &:active {
       background-color: var(--color-trigo);
-      color: var(--color-cafe);
+      color: var(--texto-oscuro);
     }
 
     &:focus-visible {
@@ -382,6 +382,12 @@ img {
     color: var(--texto-claro);
 
     &::after { color: var(--texto-claro); }
+
+    // El indicador de foco por defecto (outline color var(--color-cafe)) es invisible aquí
+    // porque coincide exactamente con el fondo de esta card. Lo sobrescribimos a un color claro.
+    .paso__imagen:focus-visible {
+      outline-color: var(--texto-claro);
+    }
   }
 }
 

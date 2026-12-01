@@ -1,4 +1,3 @@
-
 //imagenes det1 y det2
 
 import GLightbox from 'glightbox';
@@ -12,6 +11,18 @@ document.querySelectorAll('a.glightbox').forEach((enlace) => {
 });
 
 const lightbox = GLightbox();
+
+function traducirControlesLightbox() {
+  const cerrar = document.querySelector('.gclose');
+  const siguiente = document.querySelector('.gnext');
+  const anterior = document.querySelector('.gprev');
+  if (cerrar) cerrar.setAttribute('aria-label', 'Cerrar');
+  if (siguiente) siguiente.setAttribute('aria-label', 'Siguiente');
+  if (anterior) anterior.setAttribute('aria-label', 'Anterior');
+}
+
+lightbox.on('open', traducirControlesLightbox);
+lightbox.on('slide_changed', traducirControlesLightbox);
 
 //ritual pasos
 
@@ -32,7 +43,3 @@ document.querySelectorAll('.entrepa-item__imagen').forEach((boton) => {
     boton.setAttribute('aria-pressed', String(revelado));
   });
 });
-
-
-
-
