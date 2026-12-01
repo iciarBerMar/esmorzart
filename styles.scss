@@ -3,6 +3,7 @@
   --color-arena: #E8D9C3;
   --color-trigo: #CBAE8C;
   --color-terracota: #A97C56;
+  --color-terracota-oscuro: #7E5D40; // variante más oscura de terracota, solo para texto (contraste AA)
   --color-cafe: #7A4A32;
 
   --texto-oscuro: #2b2622;
@@ -661,7 +662,9 @@ img {
 
     &:hover,
     &:focus-visible {
-      color: var(--color-terracota);
+      // var(--color-terracota) daba 3,22:1 sobre el fondo crema (insuficiente para AA);
+      // esta variante más oscura da 5,21:1.
+      color: var(--color-terracota-oscuro);
     }
   }
 }
