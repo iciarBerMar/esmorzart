@@ -376,6 +376,11 @@ img {
   &--entrepa {
     background-color: var(--color-trigo);
     color: var(--texto-oscuro);
+
+    // La regla global "h2 { color: var(--texto-cafe); }" tiene más especificidad que el
+    // color heredado de esta card, así que el titular salía en var(--texto-cafe) (3,50:1
+    // sobre el fondo trigo, insuficiente para AA) en vez del var(--texto-oscuro) de la card.
+    h2 { color: var(--texto-oscuro); }
   }
 
   &--cremaet {
@@ -383,6 +388,10 @@ img {
     color: var(--texto-claro);
 
     &::after { color: var(--texto-claro); }
+
+    // Mismo problema que arriba, aquí mucho más grave: var(--texto-cafe) es exactamente
+    // el mismo color que el fondo de esta card (var(--color-cafe)) → contraste 1:1, titular invisible.
+    h2 { color: var(--texto-claro); }
 
     // El indicador de foco por defecto (outline color var(--color-cafe)) es invisible aquí
     // porque coincide exactamente con el fondo de esta card. Lo sobrescribimos a un color claro.
